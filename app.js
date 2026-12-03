@@ -141,14 +141,10 @@ function normalizeSheetItem(raw) {
   const allStandardDash = standardCols.every(sz => dashMap[sz]);
   const allSizesDash = sizeCols.every(sz => dashMap[sz]);
 
-  // Cualquier producto que tenga stock en Unitalla (> 0) y no tenga stock en XS-XL
-  // se trata como Unitalla (oculta XS-XL y muestra su disponibilidad).
   const isOnlyUnitalla =
     hasUnitallaStock &&
     !hasStandardStock;
 
-  // Todo en "-" (o sin stock en XS-XL ni Unitalla) se trata como accesorio sin tallas
-  // y muestra solo su disponibilidad.
   const noSize =
     !isOnlyUnitalla &&
     (allSizesDash || (!hasStandardStock && !hasUnitallaStock && (category.includes("accesor") || allStandardDash)));
@@ -541,8 +537,7 @@ function renderCatalog(filterCat = currentCategoryFilter, sizeFilter = currentSi
     .map((product, index) => ({ product, index }))
     .filter(({ product }) => {
       if (filterCat === "oferta") return Boolean(product.isOffer);
-      if (product.isOffer) return false;
-      if (filterCat === "todos") return true;
+      if (filterCat === "todos") return !product.isOffer;
       return product.category === filterCat;
     })
     .filter(({ product }) => matchesSizeFilter(product, sizeFilter))
