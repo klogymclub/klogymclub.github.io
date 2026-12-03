@@ -540,16 +540,13 @@ function renderCatalog(filterCat = currentCategoryFilter, sizeFilter = currentSi
   const list = catalogProducts
     .map((product, index) => ({ product, index }))
     .filter(({ product }) => {
-      if (filterCat === "todos") return true;
       if (filterCat === "oferta") return Boolean(product.isOffer);
+      if (product.isOffer) return false;
+      if (filterCat === "todos") return true;
       return product.category === filterCat;
     })
     .filter(({ product }) => matchesSizeFilter(product, sizeFilter))
     .sort((a, b) => {
-      const offerRankA = a.product.isOffer ? 0 : 1;
-      const offerRankB = b.product.isOffer ? 0 : 1;
-      if (offerRankA !== offerRankB) return offerRankA - offerRankB;
-
       const rankA = getStockRankForFilter(a.product, sizeFilter);
       const rankB = getStockRankForFilter(b.product, sizeFilter);
       if (rankA !== rankB) return rankA - rankB;
