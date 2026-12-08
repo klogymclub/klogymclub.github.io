@@ -556,44 +556,34 @@ function renderCatalog(filterCat = currentCategoryFilter, sizeFilter = currentSi
   const disponibles = list.filter(({ product }) => getStockRankForFilter(product, sizeFilter) === 0);
   const bajoPedido = list.filter(({ product }) => getStockRankForFilter(product, sizeFilter) === 1);
 
-  const renderCard = ({ product, index }, isBajoPedidoSection = false) => {
+  const renderCard = ({ product, index }) => {
     const badgeHtml = product.isOffer ? `<span class="offer-badge">Oferta</span>` : "";
-    const statusTagHtml = isBajoPedidoSection
-      ? `<div style="font-size:10px; letter-spacing:0.6px; text-transform:uppercase; color:#000000; background:#EEDFD7; border:1px solid #C9B5AA; padding:3px 8px; margin:4px 0 6px; display:inline-block; width:fit-content; font-weight:700;">Disponible bajo pedido</div>`
-      : "";
     const hideSizesCard = isNoSizeProduct(product) || isUnitallaProduct(product);
-    const btnText = isBajoPedidoSection
-      ? "Pedir bajo pedido"
-      : hideSizesCard
-        ? "Ver Producto"
-        : "Seleccionar Talla";
-
     return `
       <div class="product-card" data-category="${product.category}" onclick="openProductModal(${index})">
         <div class="product-img-wrap">
           ${badgeHtml}
           <img src="${product.images[0]}" alt="${product.name}" loading="lazy">
         </div>
-        ${statusTagHtml}
         <div class="product-title">${product.name}</div>
         <div class="product-color">Color: ${product.color}</div>
         <div class="product-price">${formatPriceHtml(product, false)}</div>
-        <button type="button" class="btn-view">${btnText}</button>
+        <button type="button" class="btn-view">${hideSizesCard ? "Ver Producto" : "Seleccionar Talla"}</button>
       </div>
     `;
   };
 
-  let html = disponibles.map(item => renderCard(item, false)).join("");
+  let html = disponibles.map(item => renderCard(item)).join("");
 
   if (bajoPedido.length > 0) {
     html += `
-      <div style="grid-column: 1 / -1; margin: 24px 0 8px; padding-top: 18px; border-top: 2px solid #000000; text-align: center;">
-        <span style="font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #000000; background: #EEDFD7; padding: 5px 12px; display: inline-block;">
-          Disponible bajo pedido
+      <div style="grid-column: 1 / -1; margin: 20px 0 6px; padding-top: 14px; border-top: 1px solid #000000; text-align: center;">
+        <span style="font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #000000;">
+          Bajo pedido
         </span>
       </div>
     `;
-    html += bajoPedido.map(item => renderCard(item, true)).join("");
+    html += bajoPedido.map(item => renderCard(item)).join("");
   }
 
   grid.innerHTML = html;
