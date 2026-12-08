@@ -536,8 +536,8 @@ function renderCatalog(filterCat = currentCategoryFilter, sizeFilter = currentSi
   const list = catalogProducts
     .map((product, index) => ({ product, index }))
     .filter(({ product }) => {
+      if (filterCat === "todos") return true;
       if (filterCat === "oferta") return Boolean(product.isOffer);
-      if (filterCat === "todos") return !product.isOffer;
       return product.category === filterCat;
     })
     .filter(({ product }) => matchesSizeFilter(product, sizeFilter))
