@@ -559,7 +559,7 @@ function renderCatalog(filterCat = currentCategoryFilter, sizeFilter = currentSi
   const renderCard = ({ product, index }, isBajoPedidoSection = false) => {
     const badgeHtml = product.isOffer ? `<span class="offer-badge">Oferta</span>` : "";
     const statusTagHtml = isBajoPedidoSection
-      ? `<div style="font-size:10px; letter-spacing:0.6px; text-transform:uppercase; color:#8a6d3b; background:#fdf6ec; border:1px solid #f0dfc2; border-radius:4px; padding:2px 6px; margin:4px auto 6px; display:inline-block;">Disponible bajo pedido</div>`
+      ? `<div style="font-size:10px; letter-spacing:0.6px; text-transform:uppercase; color:#000000; background:#EEDFD7; border:1px solid #C9B5AA; padding:3px 8px; margin:4px 0 6px; display:inline-block; width:fit-content; font-weight:700;">Disponible bajo pedido</div>`
       : "";
     const hideSizesCard = isNoSizeProduct(product) || isUnitallaProduct(product);
     const btnText = isBajoPedidoSection
@@ -587,8 +587,8 @@ function renderCatalog(filterCat = currentCategoryFilter, sizeFilter = currentSi
 
   if (bajoPedido.length > 0) {
     html += `
-      <div style="grid-column: 1 / -1; margin: 24px 0 8px; padding-top: 18px; border-top: 1px solid #e5e5e5; text-align: center;">
-        <span style="font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #555;">
+      <div style="grid-column: 1 / -1; margin: 24px 0 8px; padding-top: 18px; border-top: 2px solid #000000; text-align: center;">
+        <span style="font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #000000; background: #EEDFD7; padding: 5px 12px; display: inline-block;">
           Disponible bajo pedido
         </span>
       </div>
